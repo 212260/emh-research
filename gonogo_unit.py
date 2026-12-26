@@ -403,6 +403,34 @@ def case_data_loading(g):
             and m.q[0].tolist() == [3, 5])
 
 
+def case_official_limits(g):
+    """除權息日用官方漲跌停價；減資日用參考價判漲跌停並計報酬。"""
+    dates = pd.bdate_range("2020-01-01", periods=10)
+    close = [100.0, 99.0, 99.0, 99.0, 99.0, 132.0, 132.0, 132.0, 132.0, 132.0]
+    spread = [0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    R = pd.DataFrame({"1000": np.zeros(10)}, index=dates)
+    R.iloc[5, 0] = np.nan
+    saved = {k: getattr(g, k) for k in ("load_returns", "load_market", "DIR", "ROOT")}
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "output").mkdir()
+        pd.DataFrame({"year": [2020], "stock_id": ["1000"], "q": [3]}).to_csv(root / "output" / "tw_liquidity_labels.csv", index=False)
+        pd.DataFrame({"date": dates.astype(str), "close": close, "spread": spread,
+                      "Trading_Volume": 1000.0}).to_parquet(root / "px_1000.parquet")
+        pd.DataFrame({"date": [str(dates[1].date())], "max_price": [99.0], "min_price": [81.0]}).to_parquet(root / "dv_1000.parquet")
+        pd.DataFrame({"stock_id": ["1000"], "date": [dates[5]], "prev_close": [99.0], "ref_price": [120.0]}).to_parquet(root / "actions.parquet")
+        g.load_returns = lambda _: (R, None)
+        g.load_market = lambda: pd.Series(0.0, index=dates)
+        g.DIR = g.ROOT = root
+        try:
+            m = g.Market()
+        finally:
+            for k, v in saved.items():
+                setattr(g, k, v)
+    return (bool(m.up[1, 0]) and bool(m.up[5, 0]) and m.up.sum() == 2
+            and near(m.V[5, 0], 132 / 120 - 1) and not m.suspect[5, 0])
+
+
 CASES = {name[5:]: fn for name, fn in globals().items() if name.startswith("case_")}
 
 
@@ -469,6 +497,8 @@ MUTATIONS = [
     ("試驗鍵不含判準", "(canon + json.dumps(c, sort_keys=True))", "canon"),
     ("空方續抱不算", '"end_w": 0.0 if goal.any() else float(np.abs(held).sum()),', '"end_w": 0.0 if goal.any() else float(np.clip(held, 0, None).sum()),'),
     ("空方下市認獲利", 'np.where(w > 0, -c["delist_loss"], 0.0)', '-np.sign(w) * c["delist_loss"]'),
+    ("除權息日漲跌停仍用漲跌欄", "if hi > 0 and lo > 0:", "if False:"),
+    ("事件日不用參考價", "if row.ref_price > 0:", "if False:"),
     ("可疑一律歸零", "r = np.where(suspect & (w * r > 0), 0.0, r)", "r = np.where(suspect, 0.0, r)"),
 ]
 

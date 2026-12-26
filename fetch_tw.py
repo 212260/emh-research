@@ -110,6 +110,9 @@ def adj_returns(px: pd.DataFrame, dv: pd.DataFrame) -> tuple[pd.Series, int]:
     return ret, int(bad.sum())
 
 
+MIN_OBS = 750  # 研究用的報酬筆數門檻；預先登記 R2 的 S3 檢定會改成 1
+
+
 def load_market() -> pd.Series:
     df = cached("taiex_tr", lambda: api("TaiwanStockTotalReturnIndex", data_id="TAIEX", start_date="2003-01-01"))
     s = df.assign(date=pd.to_datetime(df["date"])).set_index("date")["price"].astype(float).sort_index()
@@ -125,7 +128,7 @@ def load_returns(full: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
             continue
         px, dv = pd.read_parquet(DIR / f"px_{sid}.parquet"), pd.read_parquet(DIR / f"dv_{sid}.parquet")
         r, nbad = adj_returns(px, dv)
-        if len(r) >= 750:
+        if len(r) >= MIN_OBS:
             cols[sid] = r
             flagged[sid] = nbad
     uni = uni[uni["stock_id"].isin(cols)].assign(n_bad_ret=lambda d: d["stock_id"].map(flagged))

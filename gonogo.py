@@ -1,7 +1,8 @@
 """台股日頻訊號的 go/no-go 檢定。
 
 用法：
-  python gonogo.py 訊號.csv 判準.json [--name 名稱] [--log 試驗紀錄.jsonl]
+  python gonogo.py 訊號.csv 判準.json [--name 名稱] [--log 試驗紀錄.jsonl] [--data-dir 快照目錄]
+  --data-dir 用於預先登記 S3：讀 oos_fetch.py 的快照，且不套用報酬筆數門檻（R2）。
 
 訊號 CSV 欄位：date, stock_id, position
   date     = 訊號日。部位只能用該日收盤（含）以前的資訊決定。
@@ -10,6 +11,8 @@
   當日沒有列出的股票視為部位 0；首尾訊號日之間沒有任何列的交易日視為空手。
 
 成交限制（逐日模擬實際部位）：
+  漲跌停以當日官方參考價判定：除權息日用除權息資料的漲跌停價，資料目錄有 actions.parquet 時，
+  減資／分割／面額變更日用恢復買賣參考價（該日報酬也改用它計算）。
   當日沒成交的股票不能買賣；收盤鎖漲停不能買、鎖跌停不能賣。買不到的部分持有現金，
   賣不掉的部分續抱並承擔之後的報酬。股票此後再無成交（下市或長期停牌）時，多方部位
   按 delist_loss 認列損失，空方不認列獲利。另跑一次「延後一個交易日成交」作為獨立關卡。
@@ -43,12 +46,14 @@ import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
+import fetch_tw
 from fetch_tw import load_market, load_returns
 from tw_pricelimit import CUT, limit_prices, tick_size
 from tw_reversal_robust import CRISES
 
 ROOT = Path(__file__).parent
 DIR = ROOT / "data" / "tw"
+LABELS = None  # 流動性標籤；None = ROOT/output/tw_liquidity_labels.csv
 OUT = ROOT / "output" / "gonogo"
 TAX, COMMISSION, SHORT_FEE = 0.003, 0.001425, 0.0008
 SUSPECT_RET = 0.25  # 參考價報酬超過此值（漲跌幅上限 10%）視為可疑
@@ -83,6 +88,8 @@ class Market:
         flat = np.zeros(shape, dtype=bool)  # 漲跌欄為 0
         self.traded, self.up, self.down = (np.zeros(shape, dtype=bool) for _ in range(3))
         self.last = np.full(len(self.sids), -1)  # 最後一個有成交的交易日
+        action_ret = np.full(shape, np.nan)  # 事件日用恢復買賣參考價算的報酬
+        acts = pd.read_parquet(DIR / "actions.parquet") if (DIR / "actions.parquet").exists() else None
         for j, sid in enumerate(self.sids):
             px = pd.read_parquet(DIR / f"px_{sid}.parquet", columns=["date", "close", "spread", "Trading_Volume"])
             px = px[(px["Trading_Volume"] > 0) & (px["close"] > 0)]
@@ -103,6 +110,26 @@ class Market:
             self.up[i, j] = (prev > 0) & (np.abs(close - up) < 1e-6)
             self.down[i, j] = (prev > 0) & (np.abs(close - dn) < 1e-6)
             self.last[j] = i.max()
+
+            def events(table):  # 事件日停牌者，套用到事件日起第一個成交日
+                for row in table.sort_values("date").itertuples():
+                    k = px["date"].searchsorted(pd.Timestamp(row.date))
+                    if 0 < k < len(px):
+                        yield int(i[k]), float(close[k]), row
+
+            if (DIR / f"dv_{sid}.parquet").exists():
+                dv = pd.read_parquet(DIR / f"dv_{sid}.parquet")
+                if not dv.empty:
+                    for t, c_t, row in events(dv):
+                        hi, lo = getattr(row, "max_price", 0), getattr(row, "min_price", 0)
+                        if hi > 0 and lo > 0:
+                            self.up[t, j], self.down[t, j] = abs(c_t - hi) < 1e-6, abs(c_t - lo) < 1e-6
+            if acts is not None:
+                for t, c_t, row in events(acts[acts["stock_id"] == sid]):
+                    if row.ref_price > 0:
+                        u, d = limit_prices(np.array([row.ref_price]), np.array([0.10 if self.dates[t] >= CUT else 0.07]))
+                        self.up[t, j], self.down[t, j] = abs(c_t - u[0]) < 1e-6, abs(c_t - d[0]) < 1e-6
+                        action_ret[t, j] = c_t / row.ref_price - 1
         # V：持股損益用的報酬。研究資料刪掉的大幅報酬（多半是復牌跳空）用參考價報酬補回
         fill = ~np.isfinite(self.R) & self.traded & np.isfinite(ref_ret)
         self.V = np.where(fill, ref_ret, self.R)
@@ -110,11 +137,14 @@ class Market:
         no_ref = ~np.isfinite(self.R) & flat & (np.abs(np.nan_to_num(jump)) > JUMP_RET)
         self.V = np.where(no_ref, jump, self.V)
         self.suspect = (fill & (np.abs(np.nan_to_num(ref_ret)) > SUSPECT_RET)) | no_ref
+        acted = np.isfinite(action_ret)
+        self.V = np.where(acted, action_ret, self.V)
+        self.suspect = np.where(acted, np.abs(np.nan_to_num(action_ret)) > SUSPECT_RET, self.suspect)
         self.price = pd.DataFrame(price).ffill().to_numpy()
         self.beta_filled = pd.DataFrame(self.beta).ffill().to_numpy()  # 停牌中續抱的部位沿用最後的 beta
 
         # 流動性五分位（依前一年成交金額，無未來資訊）；0 = 沒有標籤
-        liq = pd.read_csv(ROOT / "output" / "tw_liquidity_labels.csv", dtype={"stock_id": str})
+        liq = pd.read_csv(LABELS or ROOT / "output" / "tw_liquidity_labels.csv", dtype={"stock_id": str})
         q = liq.pivot(index="year", columns="stock_id", values="q")
         self.q = q.reindex(index=self.dates.year, columns=self.sids).fillna(0).to_numpy().astype(int)
 
@@ -446,7 +476,13 @@ def main() -> None:
     ap.add_argument("criteria", type=Path)
     ap.add_argument("--name")
     ap.add_argument("--log", type=Path, default=OUT / "trials.jsonl")
+    ap.add_argument("--data-dir", type=Path)
     a = ap.parse_args()
+    if a.data_dir:
+        global DIR, LABELS
+        DIR = fetch_tw.DIR = a.data_dir
+        LABELS = a.data_dir / "liquidity_labels.csv"
+        fetch_tw.MIN_OBS = 1
     signal = pd.read_csv(a.signal, dtype={"stock_id": str})
     c = json.loads(a.criteria.read_text(encoding="utf-8"))
     name = a.name or a.signal.stem
