@@ -1,0 +1,33 @@
+{
+  "basis": "arithmetic returns, constant rf=1%; SMB/HML via exp(f)-1",
+  "n_tests": 30892,
+  "ff3_raw_reject_pct": 8.2,
+  "ff3_binom_p_vs_5pct": 0.0,
+  "ff3_bh_reject_n": 18,
+  "ff3_bh_reject_n_positive_alpha": 1,
+  "ff3_bh_reject_by_year": {
+    "2010": 1,
+    "2023": 1,
+    "2024": 16
+  },
+  "ff3_mean_alpha_ann_pct": -1.63,
+  "ff3_median_alpha_ann_pct": -4.48,
+  "ff3_share_negative_alpha_pct": 56.3,
+  "ff3_mean_alpha_delisted_pct": -8.18,
+  "ff3_mean_alpha_active_pct": -1.21,
+  "same_sample_capm": {
+    "n": 30892,
+    "raw_reject_pct": 5.85,
+    "mean_alpha_ann_pct": 3.5,
+    "share_negative_pct": 49.6
+  },
+  "alpha_corr_capm_vs_ff3": 0.915,
+  "legacy_log_rf0": {
+    "note": "舊規格（對數報酬、rf=0），含波動拖累，僅供對照",
+    "mean_alpha_ann_pct": -7.3,
+    "median_alpha_ann_pct": -8.37,
+    "bh_reject_n": 24,
+    "raw_reject_pct": 8.84
+  },
+  "null_control_reject_pct": 5.18
+}

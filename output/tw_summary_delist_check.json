@@ -1,0 +1,105 @@
+{
+  "n_delisted_in_sample": 227,
+  "class_counts": {
+    "C": 179,
+    "B": 48
+  },
+  "class_meaning": {
+    "A": "下市日後仍有成交（疑似轉板）",
+    "B": "最後成交日距下市日超過 10 個交易日（末段缺漏）",
+    "C": "資料完整到下市"
+  },
+  "gap_trading_days_median_B": 150.0,
+  "tail_returns_by_class_pct": {
+    "B": {
+      "n": 48,
+      "last5_mean": -22.5,
+      "last20_mean": -52.3,
+      "last60_mean": -85.7,
+      "last60_median": -70.0,
+      "last_close_median": 3.29,
+      "share_last_close_lt5_pct": 70.8
+    },
+    "C": {
+      "n": 179,
+      "last5_mean": -0.2,
+      "last20_mean": -2.4,
+      "last60_mean": -15.3,
+      "last60_median": 1.0,
+      "last_close_median": 22.85,
+      "share_last_close_lt5_pct": 15.6
+    }
+  },
+  "active_any_60d_window_pct": {
+    "mean": 1.1,
+    "median": 0.3
+  },
+  "suspicious_returns_dropped_delisted_total": 184,
+  "suspicious_per_stock_delisted": 0.81,
+  "suspicious_per_stock_active": 0.79,
+  "alpha_sensitivity_capm_arith_rf1": {
+    "active_mean_alpha_pct": 2.18,
+    "n_stock_years_total": 36068,
+    "active_mean_alpha_pct_Q1": 13.33,
+    "all_flagged_delisted": {
+      "n_stock_years": 2279,
+      "mean_alpha_pct": -4.84
+    },
+    "excl_A_true_delisted_BC": {
+      "n_stock_years": 2279,
+      "mean_alpha_pct": -4.84
+    },
+    "A_only": {
+      "n_stock_years": 0,
+      "mean_alpha_pct": NaN
+    },
+    "C_only": {
+      "n_stock_years": 1802,
+      "mean_alpha_pct": -2.93
+    },
+    "B_only": {
+      "n_stock_years": 477,
+      "mean_alpha_pct": -12.03
+    },
+    "terminal_-10pct": {
+      "n_final_years_adjusted": 108,
+      "share_of_stock_years_adjusted_pct": 0.3,
+      "mean_shift_per_adjusted_final_year_pct": -12.8,
+      "true_delisted_mean_alpha_pct": -5.44,
+      "all_stock_mean_alpha_pct": 1.7,
+      "Q1_all_mean_alpha_pct": 13.22
+    },
+    "terminal_-30pct": {
+      "n_final_years_adjusted": 108,
+      "share_of_stock_years_adjusted_pct": 0.3,
+      "mean_shift_per_adjusted_final_year_pct": -38.9,
+      "true_delisted_mean_alpha_pct": -6.68,
+      "all_stock_mean_alpha_pct": 1.62,
+      "Q1_all_mean_alpha_pct": 13.14
+    },
+    "terminal_-50pct": {
+      "n_final_years_adjusted": 108,
+      "share_of_stock_years_adjusted_pct": 0.3,
+      "mean_shift_per_adjusted_final_year_pct": -64.9,
+      "true_delisted_mean_alpha_pct": -7.91,
+      "all_stock_mean_alpha_pct": 1.54,
+      "Q1_all_mean_alpha_pct": 13.06
+    },
+    "terminal_-70pct": {
+      "n_final_years_adjusted": 108,
+      "share_of_stock_years_adjusted_pct": 0.3,
+      "mean_shift_per_adjusted_final_year_pct": -91.0,
+      "true_delisted_mean_alpha_pct": -9.15,
+      "all_stock_mean_alpha_pct": 1.46,
+      "Q1_all_mean_alpha_pct": 12.98
+    },
+    "terminal_-100pct": {
+      "n_final_years_adjusted": 108,
+      "share_of_stock_years_adjusted_pct": 0.3,
+      "mean_shift_per_adjusted_final_year_pct": -130.1,
+      "true_delisted_mean_alpha_pct": -11.0,
+      "all_stock_mean_alpha_pct": 1.34,
+      "Q1_all_mean_alpha_pct": 12.87
+    }
+  }
+}

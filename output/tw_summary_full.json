@@ -1,0 +1,74 @@
+{
+  "universe": {
+    "n_stocks": 2102,
+    "n_delisted": 227,
+    "suspicious_returns_dropped": 1660,
+    "corr_equal_weight_vs_taiex_tr": 0.842
+  },
+  "A_capm_alpha": {
+    "basis": "arithmetic returns, constant rf=1%",
+    "n_tests": 36068,
+    "raw_reject_pct": 6.54,
+    "binom_p_vs_5pct": 0.0,
+    "bh_reject_n": 0,
+    "mean_alpha_ann_pct": 1.73,
+    "median_alpha_ann_pct": -1.01,
+    "legacy_log_rf0": {
+      "note": "舊規格（對數報酬、rf=0），含波動拖累，僅供對照",
+      "n_tests": 36068,
+      "raw_reject_pct": 6.97,
+      "bh_reject_n": 0,
+      "mean_alpha_ann_pct": -4.88,
+      "median_alpha_ann_pct": -5.41
+    },
+    "survivorship": {
+      "mean_alpha_ann_pct_delisted": -4.83,
+      "mean_alpha_ann_pct_active": 2.18,
+      "welch_p_descriptive": 0.0
+    },
+    "null_control_reject_pct": 5.07,
+    "alpha_dispersion_ann_pct": 42.6
+  },
+  "B_own_vol_reversal": {
+    "primary_pooled": {
+      "coef": 0.0148,
+      "t": 2.2,
+      "p": 0.0277,
+      "n": 7574740
+    },
+    "per_stock": {
+      "n_stocks": 1894,
+      "share_negative_pct": 46.7,
+      "share_p_lt_005_pct": 12.8,
+      "bh_reject_n": 27,
+      "median_coef": 0.0054
+    },
+    "robust": {
+      "winsorized_1_99": {
+        "coef": 0.0161,
+        "t": 2.62,
+        "p": 0.0089,
+        "n": 7574740
+      },
+      "excl_2008_2020_crises": {
+        "coef": 0.0093,
+        "t": 1.32,
+        "p": 0.1858,
+        "n": 6972168
+      },
+      "subsample_before_2015": {
+        "coef": 0.0318,
+        "t": 2.87,
+        "p": 0.0041,
+        "n": 2671816
+      },
+      "subsample_from_2015": {
+        "coef": 0.0134,
+        "t": 1.7,
+        "p": 0.0892,
+        "n": 4902924
+      }
+    },
+    "null_control_reject_pct": 3.3
+  }
+}

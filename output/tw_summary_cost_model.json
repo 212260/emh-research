@@ -1,0 +1,186 @@
+{
+  "return_basis": "arithmetic (expm1 of log returns) for stock, market, beta and hedge",
+  "spread_by_liquidity_q": {
+    "3": {
+      "n": 350603,
+      "tick_spread_bp": 22.5,
+      "cs_spread_bp": 83.2,
+      "cs_observed_pct": 100.0
+    },
+    "4": {
+      "n": 387555,
+      "tick_spread_bp": 22.1,
+      "cs_spread_bp": 83.4,
+      "cs_observed_pct": 100.0
+    },
+    "5": {
+      "n": 434753,
+      "tick_spread_bp": 21.7,
+      "cs_spread_bp": 83.0,
+      "cs_observed_pct": 100.0
+    }
+  },
+  "hedge_roundtrip_bp": {
+    "optimistic": 1.4999999999999998,
+    "realistic": 2.9999999999999996,
+    "retail": 5.0,
+    "realistic_cs": 2.9999999999999996,
+    "retail_cs": 5.0
+  },
+  "all_triggers": {
+    "n_trades": 1172911,
+    "avg_trades_per_day": 231.1,
+    "short_share_pct": 48.2,
+    "gross_unhedged_bp_per_trade": -0.31,
+    "gross_hedged_bp_per_trade": -0.7,
+    "hedged_daily_t": -0.54,
+    "optimistic": {
+      "avg_cost_bp_per_trade": 42.6,
+      "net_bp_per_day": -43.52,
+      "net_se_bp": 0.77,
+      "net_sum252_pct_of_gross": -109.7
+    },
+    "realistic": {
+      "avg_cost_bp_per_trade": 65.1,
+      "net_bp_per_day": -66.8,
+      "net_se_bp": 0.77,
+      "net_sum252_pct_of_gross": -168.3
+    },
+    "retail": {
+      "avg_cost_bp_per_trade": 85.0,
+      "net_bp_per_day": -87.49,
+      "net_se_bp": 0.77,
+      "net_sum252_pct_of_gross": -220.5
+    },
+    "realistic_cs": {
+      "avg_cost_bp_per_trade": 126.2,
+      "net_bp_per_day": -125.68,
+      "net_se_bp": 0.78,
+      "net_sum252_pct_of_gross": -316.7
+    },
+    "retail_cs": {
+      "avg_cost_bp_per_trade": 146.1,
+      "net_bp_per_day": -146.37,
+      "net_se_bp": 0.78,
+      "net_sum252_pct_of_gross": -368.8
+    },
+    "breakeven_edge_needed_bp_realistic": 65.1
+  },
+  "top_decile_abs_lag": {
+    "n_trades": 117285,
+    "avg_trades_per_day": 23.6,
+    "short_share_pct": 46.2,
+    "gross_unhedged_bp_per_trade": 21.34,
+    "gross_hedged_bp_per_trade": 16.7,
+    "hedged_daily_t": 8.14,
+    "optimistic": {
+      "avg_cost_bp_per_trade": 42.4,
+      "net_bp_per_day": -25.83,
+      "net_se_bp": 2.29,
+      "net_sum252_pct_of_gross": -65.1
+    },
+    "realistic": {
+      "avg_cost_bp_per_trade": 65.2,
+      "net_bp_per_day": -50.15,
+      "net_se_bp": 2.29,
+      "net_sum252_pct_of_gross": -126.4
+    },
+    "retail": {
+      "avg_cost_bp_per_trade": 85.1,
+      "net_bp_per_day": -71.44,
+      "net_se_bp": 2.29,
+      "net_sum252_pct_of_gross": -180.0
+    },
+    "realistic_cs": {
+      "avg_cost_bp_per_trade": 137.0,
+      "net_bp_per_day": -116.19,
+      "net_se_bp": 2.3,
+      "net_sum252_pct_of_gross": -292.8
+    },
+    "retail_cs": {
+      "avg_cost_bp_per_trade": 156.9,
+      "net_bp_per_day": -137.49,
+      "net_se_bp": 2.3,
+      "net_sum252_pct_of_gross": -346.5
+    },
+    "breakeven_edge_needed_bp_realistic": 65.2
+  },
+  "long_leg_only_hedged": {
+    "n_trades": 607314,
+    "avg_trades_per_day": 119.7,
+    "short_share_pct": 0.0,
+    "gross_unhedged_bp_per_trade": 4.28,
+    "gross_hedged_bp_per_trade": -2.82,
+    "hedged_daily_t": -2.06,
+    "optimistic": {
+      "avg_cost_bp_per_trade": 38.5,
+      "net_bp_per_day": -42.86,
+      "net_se_bp": 1.4,
+      "net_sum252_pct_of_gross": -108.0
+    },
+    "realistic": {
+      "avg_cost_bp_per_trade": 60.7,
+      "net_bp_per_day": -66.78,
+      "net_se_bp": 1.4,
+      "net_sum252_pct_of_gross": -168.3
+    },
+    "retail": {
+      "avg_cost_bp_per_trade": 80.7,
+      "net_bp_per_day": -88.64,
+      "net_se_bp": 1.4,
+      "net_sum252_pct_of_gross": -223.4
+    },
+    "realistic_cs": {
+      "avg_cost_bp_per_trade": 122.6,
+      "net_bp_per_day": -126.53,
+      "net_se_bp": 1.42,
+      "net_sum252_pct_of_gross": -318.9
+    },
+    "retail_cs": {
+      "avg_cost_bp_per_trade": 142.6,
+      "net_bp_per_day": -148.39,
+      "net_se_bp": 1.42,
+      "net_sum252_pct_of_gross": -374.0
+    },
+    "breakeven_edge_needed_bp_realistic": 60.7
+  },
+  "short_leg_only_hedged": {
+    "n_trades": 565597,
+    "avg_trades_per_day": 111.6,
+    "short_share_pct": 100.0,
+    "gross_unhedged_bp_per_trade": -5.24,
+    "gross_hedged_bp_per_trade": 1.57,
+    "hedged_daily_t": 5.83,
+    "optimistic": {
+      "avg_cost_bp_per_trade": 46.9,
+      "net_bp_per_day": -40.4,
+      "net_se_bp": 1.37,
+      "net_sum252_pct_of_gross": -101.8
+    },
+    "realistic": {
+      "avg_cost_bp_per_trade": 69.8,
+      "net_bp_per_day": -64.91,
+      "net_se_bp": 1.37,
+      "net_sum252_pct_of_gross": -163.6
+    },
+    "retail": {
+      "avg_cost_bp_per_trade": 89.7,
+      "net_bp_per_day": -86.78,
+      "net_se_bp": 1.37,
+      "net_sum252_pct_of_gross": -218.7
+    },
+    "realistic_cs": {
+      "avg_cost_bp_per_trade": 130.0,
+      "net_bp_per_day": -123.69,
+      "net_se_bp": 1.37,
+      "net_sum252_pct_of_gross": -311.7
+    },
+    "retail_cs": {
+      "avg_cost_bp_per_trade": 149.9,
+      "net_bp_per_day": -145.56,
+      "net_se_bp": 1.37,
+      "net_sum252_pct_of_gross": -366.8
+    },
+    "breakeven_edge_needed_bp_realistic": 69.8
+  }
+}

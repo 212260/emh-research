@@ -1,0 +1,71 @@
+[cache] GSPC
+[cache] TWII
+{
+  "params": {
+    "WINDOW": 250,
+    "Q_LIST": [
+      2,
+      5,
+      10
+    ],
+    "ALPHA": 0.05,
+    "N_SHUFFLE": 20,
+    "SHUFFLE_STEP": 1,
+    "null": "sign-flip of demeaned returns",
+    "SEED": 42
+  },
+  "results": [
+    {
+      "market": "GSPC",
+      "n_windows": 9056,
+      "start": "1990-01-03",
+      "end": "2026-12-14",
+      "vr2": {
+        "raw_reject_pct": 12.54,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 5.16
+      },
+      "vr5": {
+        "raw_reject_pct": 1.57,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 5.53
+      },
+      "vr10": {
+        "raw_reject_pct": 1.51,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 4.78
+      },
+      "ac1": {
+        "raw_reject_pct": 12.99,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 4.83
+      }
+    },
+    {
+      "market": "TWII",
+      "n_windows": 6968,
+      "start": "1997-07-03",
+      "end": "2026-12-16",
+      "vr2": {
+        "raw_reject_pct": 2.43,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 4.99
+      },
+      "vr5": {
+        "raw_reject_pct": 3.0,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 4.91
+      },
+      "vr10": {
+        "raw_reject_pct": 2.63,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 5.02
+      },
+      "ac1": {
+        "raw_reject_pct": 1.36,
+        "fdr_reject_pct": 0.0,
+        "null_control_reject_pct": 4.63
+      }
+    }
+  ]
+}

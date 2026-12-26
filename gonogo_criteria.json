@@ -1,0 +1,17 @@
+{
+  "commission_multiplier": 0.3,
+  "borrow_rate_annual": 0.03,
+  "spread_ticks": 1,
+  "hedge": true,
+  "hedge_roundtrip": 0.0003,
+  "split_date": "2015-01-01",
+  "min_days": 500,
+  "max_dropped_share": 0.02,
+  "min_net_t": 2.0,
+  "min_positive_year_share": 0.75,
+  "n_sim": 500,
+  "null_alpha": 0.05,
+  "family_alpha": 0.05,
+  "seed": 42,
+  "delist_loss": 1.0
+}

@@ -1,0 +1,1408 @@
+{
+  "reversal": {
+    "has_short": true,
+    "net_bp_by_calendar_year": {
+      "2006": [
+        -46.26,
+        173
+      ],
+      "2007": [
+        -54.03,
+        247
+      ],
+      "2008": [
+        -56.93,
+        249
+      ],
+      "2009": [
+        -46.86,
+        251
+      ],
+      "2010": [
+        -45.15,
+        251
+      ],
+      "2011": [
+        -51.47,
+        247
+      ],
+      "2012": [
+        -53.81,
+        250
+      ],
+      "2013": [
+        -45.74,
+        246
+      ],
+      "2014": [
+        -40.09,
+        248
+      ],
+      "2015": [
+        -44.92,
+        244
+      ],
+      "2016": [
+        -42.54,
+        244
+      ],
+      "2017": [
+        -38.73,
+        246
+      ],
+      "2018": [
+        -39.86,
+        247
+      ],
+      "2019": [
+        -37.47,
+        242
+      ],
+      "2020": [
+        -44.02,
+        245
+      ],
+      "2021": [
+        -38.56,
+        244
+      ],
+      "2022": [
+        -33.32,
+        246
+      ],
+      "2023": [
+        -38.9,
+        239
+      ],
+      "2024": [
+        -38.27,
+        242
+      ],
+      "2025": [
+        -39.92,
+        243
+      ],
+      "2026": [
+        -37.62,
+        231
+      ]
+    },
+    "exposure_median": 1.0,
+    "low_exposure_days": 0,
+    "period": [
+      "2006-04-27",
+      "2026-12-16"
+    ],
+    "n_days": 5075,
+    "active_days": 5075,
+    "n_position_days": 1208763,
+    "dropped_share": 0.0007,
+    "blocked_share": 0.0284,
+    "delisted_weight": 0.0576,
+    "unsold_at_end": 0.0,
+    "gross_bp_per_day": -5.33,
+    "gross_bp_per_position": -5.7,
+    "cost_bp_per_day": 38.24,
+    "net_bp_per_day": -43.57,
+    "net_delayed_bp_per_day": -42.49,
+    "net_t": -56.14,
+    "net_p_one_sided": 1.0,
+    "net_before_split_bp": -49.02,
+    "net_after_split_bp": -39.52,
+    "net_excl_crises_bp": -43.19,
+    "positive_year_share": 0.0,
+    "net_bp_by_year": {
+      "2006": -46.26,
+      "2007": -54.03,
+      "2008": -56.93,
+      "2009": -46.86,
+      "2010": -45.15,
+      "2011": -51.47,
+      "2012": -53.81,
+      "2013": -45.74,
+      "2014": -40.09,
+      "2015": -44.92,
+      "2016": -42.54,
+      "2017": -38.73,
+      "2018": -39.86,
+      "2019": -37.47,
+      "2020": -44.02,
+      "2021": -38.56,
+      "2022": -33.32,
+      "2023": -38.9,
+      "2024": -38.27,
+      "2025": -39.92,
+      "2026": -37.62
+    },
+    "top_days": 51,
+    "top_days_share": null,
+    "net_excl_top_days_bp": -45.58,
+    "null_p": 1.0,
+    "name": "reversal",
+    "key": "63716bc47a9cca4f",
+    "n_trials": 1,
+    "verdict": "no-go",
+    "failed_gates": [
+      "扣成本後淨報酬",
+      "延後一日成交",
+      "分期穩定",
+      "剔除危機期",
+      "負對照（隨機換股）",
+      "多重檢定"
+    ],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": true,
+        "detail": "訊號期內有部位 5075 天（需 >= 500），剔除權重 0.07%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": false,
+        "detail": "每日 -43.57 bp，t=-56.14（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": false,
+        "detail": "每日 -42.49 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 2.8%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": false,
+        "detail": "2015-01-01 前 -49.02 bp、後 -39.52 bp，正報酬年份 0%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": false,
+        "detail": "每日 -43.19 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": false,
+        "detail": "p=1.0（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": false,
+        "detail": "累計試驗 1 個，Bonferroni 校正後 p=1（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  },
+  "slow_80": {
+    "has_short": true,
+    "net_bp_by_calendar_year": {
+      "2005": [
+        17.66,
+        244
+      ],
+      "2006": [
+        18.87,
+        248
+      ],
+      "2007": [
+        28.82,
+        247
+      ],
+      "2008": [
+        30.87,
+        249
+      ],
+      "2009": [
+        24.83,
+        251
+      ],
+      "2010": [
+        20.39,
+        251
+      ],
+      "2011": [
+        24.36,
+        247
+      ],
+      "2012": [
+        19.84,
+        250
+      ],
+      "2013": [
+        16.3,
+        246
+      ],
+      "2014": [
+        19.91,
+        248
+      ],
+      "2015": [
+        23.46,
+        244
+      ],
+      "2016": [
+        16.3,
+        244
+      ],
+      "2017": [
+        15.4,
+        246
+      ],
+      "2018": [
+        24.74,
+        247
+      ],
+      "2019": [
+        15.24,
+        242
+      ],
+      "2020": [
+        24.5,
+        245
+      ],
+      "2021": [
+        22.4,
+        244
+      ],
+      "2022": [
+        21.15,
+        246
+      ],
+      "2023": [
+        17.89,
+        239
+      ],
+      "2024": [
+        27.53,
+        242
+      ],
+      "2025": [
+        29.64,
+        243
+      ],
+      "2026": [
+        35.38,
+        227
+      ]
+    },
+    "exposure_median": 1.0,
+    "low_exposure_days": 0,
+    "period": [
+      "2005-01-06",
+      "2026-12-11"
+    ],
+    "n_days": 5391,
+    "active_days": 5390,
+    "n_position_days": 107931,
+    "dropped_share": 0.0,
+    "blocked_share": 0.0013,
+    "delisted_weight": 0.05,
+    "unsold_at_end": 0.0,
+    "gross_bp_per_day": 29.38,
+    "gross_bp_per_position": 29.53,
+    "cost_bp_per_day": 6.89,
+    "net_bp_per_day": 22.49,
+    "net_delayed_bp_per_day": 18.31,
+    "net_t": 30.82,
+    "net_p_one_sided": 6.86166281812057e-209,
+    "net_before_split_bp": 22.2,
+    "net_after_split_bp": 22.74,
+    "net_excl_crises_bp": 22.07,
+    "positive_year_share": 1.0,
+    "net_bp_by_year": {
+      "2005": 17.66,
+      "2006": 18.87,
+      "2007": 28.82,
+      "2008": 30.87,
+      "2009": 24.83,
+      "2010": 20.39,
+      "2011": 24.36,
+      "2012": 19.84,
+      "2013": 16.3,
+      "2014": 19.91,
+      "2015": 23.46,
+      "2016": 16.3,
+      "2017": 15.4,
+      "2018": 24.74,
+      "2019": 15.24,
+      "2020": 24.5,
+      "2021": 22.4,
+      "2022": 21.15,
+      "2023": 17.89,
+      "2024": 27.53,
+      "2025": 29.64,
+      "2026": 35.38
+    },
+    "top_days": 54,
+    "top_days_share": 0.091,
+    "net_excl_top_days_bp": 20.66,
+    "null_p": 0.002,
+    "name": "slow_80",
+    "key": "5867fb998ed3b5a1",
+    "n_trials": 2,
+    "verdict": "go",
+    "failed_gates": [],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": true,
+        "detail": "訊號期內有部位 5390 天（需 >= 500），剔除權重 0.00%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": true,
+        "detail": "每日 22.49 bp，t=30.82（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": true,
+        "detail": "每日 18.31 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 0.1%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": true,
+        "detail": "2015-01-01 前 22.2 bp、後 22.74 bp，正報酬年份 100%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": true,
+        "detail": "每日 22.07 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": true,
+        "detail": "p=0.002（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": true,
+        "detail": "累計試驗 2 個，Bonferroni 校正後 p=1.372e-208（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  },
+  "slow_50": {
+    "has_short": true,
+    "net_bp_by_calendar_year": {
+      "2005": [
+        -5.68,
+        244
+      ],
+      "2006": [
+        -10.54,
+        248
+      ],
+      "2007": [
+        -1.62,
+        247
+      ],
+      "2008": [
+        -9.56,
+        249
+      ],
+      "2009": [
+        -8.07,
+        251
+      ],
+      "2010": [
+        -2.19,
+        251
+      ],
+      "2011": [
+        -9.55,
+        247
+      ],
+      "2012": [
+        -7.56,
+        250
+      ],
+      "2013": [
+        -10.13,
+        246
+      ],
+      "2014": [
+        -9.96,
+        248
+      ],
+      "2015": [
+        -12.28,
+        244
+      ],
+      "2016": [
+        -9.82,
+        244
+      ],
+      "2017": [
+        -9.41,
+        246
+      ],
+      "2018": [
+        -3.18,
+        247
+      ],
+      "2019": [
+        -8.14,
+        242
+      ],
+      "2020": [
+        -8.6,
+        245
+      ],
+      "2021": [
+        -8.24,
+        244
+      ],
+      "2022": [
+        -10.16,
+        246
+      ],
+      "2023": [
+        -7.42,
+        239
+      ],
+      "2024": [
+        -6.18,
+        242
+      ],
+      "2025": [
+        -4.88,
+        243
+      ],
+      "2026": [
+        -9.66,
+        227
+      ]
+    },
+    "exposure_median": 1.0,
+    "low_exposure_days": 0,
+    "period": [
+      "2005-01-06",
+      "2026-12-11"
+    ],
+    "n_days": 5391,
+    "active_days": 5390,
+    "n_position_days": 107976,
+    "dropped_share": 0.0,
+    "blocked_share": 0.0017,
+    "delisted_weight": 0.05,
+    "unsold_at_end": 0.0,
+    "gross_bp_per_day": -0.99,
+    "gross_bp_per_position": -0.92,
+    "cost_bp_per_day": 6.85,
+    "net_bp_per_day": -7.85,
+    "net_delayed_bp_per_day": -8.21,
+    "net_t": -11.19,
+    "net_p_one_sided": 1.0,
+    "net_before_split_bp": -7.48,
+    "net_after_split_bp": -8.16,
+    "net_excl_crises_bp": -7.85,
+    "positive_year_share": 0.0,
+    "net_bp_by_year": {
+      "2005": -5.68,
+      "2006": -10.54,
+      "2007": -1.62,
+      "2008": -9.56,
+      "2009": -8.07,
+      "2010": -2.19,
+      "2011": -9.55,
+      "2012": -7.56,
+      "2013": -10.13,
+      "2014": -9.96,
+      "2015": -12.28,
+      "2016": -9.82,
+      "2017": -9.41,
+      "2018": -3.18,
+      "2019": -8.14,
+      "2020": -8.6,
+      "2021": -8.24,
+      "2022": -10.16,
+      "2023": -7.42,
+      "2024": -6.18,
+      "2025": -4.88,
+      "2026": -9.66
+    },
+    "top_days": 54,
+    "top_days_share": null,
+    "net_excl_top_days_bp": -9.35,
+    "null_p": 0.9222,
+    "name": "slow_50",
+    "key": "2216f60f86e74fc4",
+    "n_trials": 3,
+    "verdict": "no-go",
+    "failed_gates": [
+      "扣成本後淨報酬",
+      "延後一日成交",
+      "分期穩定",
+      "剔除危機期",
+      "負對照（隨機換股）",
+      "多重檢定"
+    ],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": true,
+        "detail": "訊號期內有部位 5390 天（需 >= 500），剔除權重 0.00%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": false,
+        "detail": "每日 -7.85 bp，t=-11.19（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": false,
+        "detail": "每日 -8.21 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 0.2%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": false,
+        "detail": "2015-01-01 前 -7.48 bp、後 -8.16 bp，正報酬年份 0%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": false,
+        "detail": "每日 -7.85 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": false,
+        "detail": "p=0.9222（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": false,
+        "detail": "累計試驗 3 個，Bonferroni 校正後 p=1（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  },
+  "oneday_80": {
+    "has_short": true,
+    "net_bp_by_calendar_year": {
+      "2005": [
+        21.33,
+        247
+      ],
+      "2006": [
+        27.23,
+        248
+      ],
+      "2007": [
+        37.21,
+        247
+      ],
+      "2008": [
+        48.02,
+        249
+      ],
+      "2009": [
+        33.42,
+        251
+      ],
+      "2010": [
+        11.14,
+        251
+      ],
+      "2011": [
+        24.14,
+        247
+      ],
+      "2012": [
+        10.43,
+        250
+      ],
+      "2013": [
+        11.71,
+        246
+      ],
+      "2014": [
+        9.71,
+        248
+      ],
+      "2015": [
+        26.79,
+        244
+      ],
+      "2016": [
+        17.46,
+        244
+      ],
+      "2017": [
+        5.13,
+        246
+      ],
+      "2018": [
+        28.21,
+        247
+      ],
+      "2019": [
+        15.2,
+        242
+      ],
+      "2020": [
+        21.55,
+        245
+      ],
+      "2021": [
+        36.42,
+        244
+      ],
+      "2022": [
+        25.95,
+        246
+      ],
+      "2023": [
+        17.26,
+        239
+      ],
+      "2024": [
+        25.72,
+        242
+      ],
+      "2025": [
+        28.69,
+        242
+      ],
+      "2026": [
+        58.36,
+        230
+      ]
+    },
+    "exposure_median": 1.0,
+    "low_exposure_days": 0,
+    "period": [
+      "2005-01-03",
+      "2026-12-16"
+    ],
+    "n_days": 5397,
+    "active_days": 5395,
+    "n_position_days": 108561,
+    "dropped_share": 0.0,
+    "blocked_share": 0.006,
+    "delisted_weight": 0.0,
+    "unsold_at_end": 0.0475,
+    "gross_bp_per_day": 87.28,
+    "gross_bp_per_position": 87.44,
+    "cost_bp_per_day": 62.78,
+    "net_bp_per_day": 24.51,
+    "net_delayed_bp_per_day": -65.49,
+    "net_t": 29.24,
+    "net_p_one_sided": 2.8734102818732476e-188,
+    "net_before_split_bp": 23.44,
+    "net_after_split_bp": 25.42,
+    "net_excl_crises_bp": 24.02,
+    "positive_year_share": 1.0,
+    "net_bp_by_year": {
+      "2005": 21.33,
+      "2006": 27.23,
+      "2007": 37.21,
+      "2008": 48.02,
+      "2009": 33.42,
+      "2010": 11.14,
+      "2011": 24.14,
+      "2012": 10.43,
+      "2013": 11.71,
+      "2014": 9.71,
+      "2015": 26.79,
+      "2016": 17.46,
+      "2017": 5.13,
+      "2018": 28.21,
+      "2019": 15.2,
+      "2020": 21.55,
+      "2021": 36.42,
+      "2022": 25.95,
+      "2023": 17.26,
+      "2024": 25.72,
+      "2025": 28.69,
+      "2026": 58.36
+    },
+    "top_days": 54,
+    "top_days_share": 0.08,
+    "net_excl_top_days_bp": 22.78,
+    "null_p": 0.002,
+    "name": "oneday_80",
+    "key": "2ee34ed99663629f",
+    "n_trials": 4,
+    "verdict": "no-go",
+    "failed_gates": [
+      "延後一日成交"
+    ],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": true,
+        "detail": "訊號期內有部位 5395 天（需 >= 500），剔除權重 0.00%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": true,
+        "detail": "每日 24.51 bp，t=29.24（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": false,
+        "detail": "每日 -65.49 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 0.6%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": true,
+        "detail": "2015-01-01 前 23.44 bp、後 25.42 bp，正報酬年份 100%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": true,
+        "detail": "每日 24.02 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": true,
+        "detail": "p=0.002（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": true,
+        "detail": "累計試驗 4 個，Bonferroni 校正後 p=1.149e-187（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  },
+  "limitup": {
+    "has_short": false,
+    "net_bp_by_calendar_year": {
+      "2005": [
+        0.0,
+        0
+      ],
+      "2006": [
+        0.0,
+        0
+      ],
+      "2007": [
+        0.0,
+        0
+      ],
+      "2008": [
+        0.0,
+        0
+      ],
+      "2009": [
+        0.0,
+        0
+      ],
+      "2010": [
+        0.0,
+        0
+      ],
+      "2011": [
+        0.0,
+        0
+      ],
+      "2012": [
+        0.0,
+        0
+      ],
+      "2013": [
+        0.0,
+        0
+      ],
+      "2014": [
+        0.0,
+        0
+      ],
+      "2015": [
+        0.0,
+        0
+      ],
+      "2016": [
+        0.0,
+        0
+      ],
+      "2017": [
+        0.0,
+        0
+      ],
+      "2018": [
+        0.0,
+        0
+      ],
+      "2019": [
+        0.0,
+        0
+      ],
+      "2020": [
+        0.0,
+        0
+      ],
+      "2021": [
+        0.0,
+        0
+      ],
+      "2022": [
+        0.0,
+        0
+      ],
+      "2023": [
+        0.0,
+        0
+      ],
+      "2024": [
+        0.0,
+        0
+      ],
+      "2025": [
+        0.0,
+        0
+      ],
+      "2026": [
+        0.0,
+        0
+      ]
+    },
+    "exposure_median": 0.0,
+    "low_exposure_days": 0,
+    "period": [
+      "2005-01-04",
+      "2026-12-16"
+    ],
+    "n_days": 5396,
+    "active_days": 0,
+    "n_position_days": 0,
+    "dropped_share": 0.0079,
+    "blocked_share": 0.9921,
+    "delisted_weight": 0.0,
+    "unsold_at_end": 0.0,
+    "gross_bp_per_day": 0.0,
+    "gross_bp_per_position": 0.0,
+    "cost_bp_per_day": 0.0,
+    "net_bp_per_day": 0.0,
+    "net_delayed_bp_per_day": -67.18,
+    "net_t": 0.0,
+    "net_p_one_sided": 0.5,
+    "net_before_split_bp": 0.0,
+    "net_after_split_bp": 0.0,
+    "net_excl_crises_bp": 0.0,
+    "positive_year_share": 0.0,
+    "net_bp_by_year": {
+      "2005~2026": 0.0
+    },
+    "top_days": 1,
+    "top_days_share": null,
+    "net_excl_top_days_bp": 0.0,
+    "null_p": 1.0,
+    "name": "limitup",
+    "key": "0db4b09fc93287b8",
+    "n_trials": 5,
+    "verdict": "no-go",
+    "failed_gates": [
+      "資料足夠",
+      "扣成本後淨報酬",
+      "延後一日成交",
+      "分期穩定",
+      "剔除危機期",
+      "負對照（隨機換股）",
+      "多重檢定"
+    ],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": false,
+        "detail": "訊號期內有部位 0 天（需 >= 500），剔除權重 0.79%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": false,
+        "detail": "每日 0.0 bp，t=0.0（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": false,
+        "detail": "每日 -67.18 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 99.2%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": false,
+        "detail": "2015-01-01 前 0.0 bp、後 0.0 bp，正報酬年份 0%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": false,
+        "detail": "每日 0.0 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": false,
+        "detail": "p=1.0（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": false,
+        "detail": "累計試驗 5 個，Bonferroni 校正後 p=1（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  },
+  "sparse": {
+    "has_short": true,
+    "net_bp_by_calendar_year": {
+      "2006": [
+        0.28,
+        1
+      ],
+      "2007": [
+        0.37,
+        1
+      ],
+      "2008": [
+        1.04,
+        1
+      ],
+      "2009": [
+        0.38,
+        1
+      ],
+      "2010": [
+        0.26,
+        1
+      ],
+      "2011": [
+        0.49,
+        1
+      ],
+      "2012": [
+        0.22,
+        1
+      ],
+      "2013": [
+        0.26,
+        1
+      ],
+      "2014": [
+        0.27,
+        1
+      ],
+      "2015": [
+        0.17,
+        1
+      ],
+      "2016": [
+        0.21,
+        1
+      ],
+      "2017": [
+        0.35,
+        1
+      ],
+      "2018": [
+        0.25,
+        1
+      ],
+      "2019": [
+        0.41,
+        1
+      ],
+      "2020": [
+        0.25,
+        1
+      ],
+      "2021": [
+        0.41,
+        1
+      ],
+      "2022": [
+        0.33,
+        1
+      ],
+      "2023": [
+        0.16,
+        1
+      ],
+      "2024": [
+        0.18,
+        1
+      ],
+      "2025": [
+        0.35,
+        1
+      ],
+      "2026": [
+        7.76,
+        1
+      ]
+    },
+    "exposure_median": 1.0,
+    "low_exposure_days": 0,
+    "period": [
+      "2006-02-08",
+      "2026-02-03"
+    ],
+    "n_days": 4921,
+    "active_days": 21,
+    "n_position_days": 420,
+    "dropped_share": 0.0,
+    "blocked_share": 0.0,
+    "delisted_weight": 0.0,
+    "unsold_at_end": 0.0,
+    "gross_bp_per_day": 0.64,
+    "gross_bp_per_position": 150.91,
+    "cost_bp_per_day": 0.28,
+    "net_bp_per_day": 0.37,
+    "net_delayed_bp_per_day": -0.3,
+    "net_t": 3.79,
+    "net_p_one_sided": 7.559358523070807e-05,
+    "net_before_split_bp": 0.4,
+    "net_after_split_bp": 0.34,
+    "net_excl_crises_bp": 0.38,
+    "positive_year_share": 1.0,
+    "net_bp_by_year": {
+      "2006~2026": 0.37
+    },
+    "top_days": 1,
+    "top_days_share": 0.157,
+    "net_excl_top_days_bp": 0.31,
+    "null_p": 0.002,
+    "name": "sparse",
+    "key": "f3ed8885797ca469",
+    "n_trials": 6,
+    "verdict": "no-go",
+    "failed_gates": [
+      "資料足夠",
+      "延後一日成交"
+    ],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": false,
+        "detail": "訊號期內有部位 21 天（需 >= 500），剔除權重 0.00%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": true,
+        "detail": "每日 0.37 bp，t=3.79（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": false,
+        "detail": "每日 -0.3 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 0.0%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": true,
+        "detail": "2015-01-01 前 0.4 bp、後 0.34 bp，正報酬年份 100%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": true,
+        "detail": "每日 0.38 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": true,
+        "detail": "p=0.002（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": true,
+        "detail": "累計試驗 6 個，Bonferroni 校正後 p=0.0004536（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  },
+  "heavy_unknown": {
+    "has_short": true,
+    "net_bp_by_calendar_year": {
+      "2005": [
+        14.65,
+        244
+      ],
+      "2006": [
+        16.78,
+        248
+      ],
+      "2007": [
+        24.92,
+        247
+      ],
+      "2008": [
+        25.18,
+        249
+      ],
+      "2009": [
+        20.74,
+        251
+      ],
+      "2010": [
+        18.15,
+        251
+      ],
+      "2011": [
+        19.87,
+        247
+      ],
+      "2012": [
+        16.01,
+        250
+      ],
+      "2013": [
+        13.11,
+        246
+      ],
+      "2014": [
+        14.93,
+        248
+      ],
+      "2015": [
+        19.64,
+        244
+      ],
+      "2016": [
+        14.38,
+        244
+      ],
+      "2017": [
+        12.35,
+        246
+      ],
+      "2018": [
+        19.71,
+        247
+      ],
+      "2019": [
+        13.48,
+        242
+      ],
+      "2020": [
+        20.59,
+        245
+      ],
+      "2021": [
+        19.41,
+        244
+      ],
+      "2022": [
+        17.26,
+        246
+      ],
+      "2023": [
+        14.57,
+        239
+      ],
+      "2024": [
+        22.99,
+        242
+      ],
+      "2025": [
+        25.36,
+        243
+      ],
+      "2026": [
+        30.33,
+        227
+      ]
+    },
+    "exposure_median": 1.0,
+    "low_exposure_days": 540,
+    "period": [
+      "2005-01-06",
+      "2026-12-11"
+    ],
+    "n_days": 5391,
+    "active_days": 5390,
+    "n_position_days": 107931,
+    "dropped_share": 0.0909,
+    "blocked_share": 0.0033,
+    "delisted_weight": 0.05,
+    "unsold_at_end": 0.0,
+    "gross_bp_per_day": 25.85,
+    "gross_bp_per_position": 29.53,
+    "cost_bp_per_day": 7.04,
+    "net_bp_per_day": 18.81,
+    "net_delayed_bp_per_day": 15.49,
+    "net_t": 26.51,
+    "net_p_one_sided": 4.129183479612529e-155,
+    "net_before_split_bp": 18.45,
+    "net_after_split_bp": 19.11,
+    "net_excl_crises_bp": 18.53,
+    "positive_year_share": 1.0,
+    "net_bp_by_year": {
+      "2005": 14.65,
+      "2006": 16.78,
+      "2007": 24.92,
+      "2008": 25.18,
+      "2009": 20.74,
+      "2010": 18.15,
+      "2011": 19.87,
+      "2012": 16.01,
+      "2013": 13.11,
+      "2014": 14.93,
+      "2015": 19.64,
+      "2016": 14.38,
+      "2017": 12.35,
+      "2018": 19.71,
+      "2019": 13.48,
+      "2020": 20.59,
+      "2021": 19.41,
+      "2022": 17.26,
+      "2023": 14.57,
+      "2024": 22.99,
+      "2025": 25.36,
+      "2026": 30.33
+    },
+    "top_days": 54,
+    "top_days_share": 0.107,
+    "net_excl_top_days_bp": 16.96,
+    "null_p": 0.002,
+    "name": "heavy_unknown",
+    "key": "daa166def5af8b84",
+    "n_trials": 7,
+    "verdict": "no-go",
+    "failed_gates": [
+      "資料足夠"
+    ],
+    "gates": [
+      {
+        "gate": "資料足夠",
+        "pass": false,
+        "detail": "訊號期內有部位 5390 天（需 >= 500），剔除權重 9.09%（需 <= 2%）"
+      },
+      {
+        "gate": "扣成本後淨報酬",
+        "pass": true,
+        "detail": "每日 18.81 bp，t=26.51（需 > 0 且 t >= 2.0）"
+      },
+      {
+        "gate": "延後一日成交",
+        "pass": true,
+        "detail": "每日 15.49 bp（需 > 0）；因漲跌停或沒成交而未成交的權重 0.3%"
+      },
+      {
+        "gate": "分期穩定",
+        "pass": true,
+        "detail": "2015-01-01 前 18.45 bp、後 19.11 bp，正報酬年份 100%（需兩段皆正且 >= 75%）"
+      },
+      {
+        "gate": "剔除危機期",
+        "pass": true,
+        "detail": "每日 18.53 bp（需 > 0）"
+      },
+      {
+        "gate": "負對照（隨機換股）",
+        "pass": true,
+        "detail": "p=0.002（需 <= 0.05）"
+      },
+      {
+        "gate": "多重檢定",
+        "pass": true,
+        "detail": "累計試驗 7 個，Bonferroni 校正後 p=2.89e-154（需 <= 0.05）"
+      }
+    ],
+    "criteria": {
+      "commission_multiplier": 0.3,
+      "borrow_rate_annual": 0.03,
+      "spread_ticks": 1,
+      "hedge": true,
+      "hedge_roundtrip": 0.0003,
+      "split_date": "2015-01-01",
+      "min_days": 500,
+      "max_dropped_share": 0.02,
+      "min_net_t": 2.0,
+      "min_positive_year_share": 0.75,
+      "n_sim": 500,
+      "null_alpha": 0.05,
+      "family_alpha": 0.05,
+      "seed": 42,
+      "delist_loss": 1.0
+    }
+  }
+}

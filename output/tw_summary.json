@@ -1,0 +1,65 @@
+{
+  "universe": {
+    "n_stocks": 91,
+    "n_delisted": 13,
+    "suspicious_returns_dropped": 52,
+    "corr_equal_weight_vs_taiex_tr": 0.813
+  },
+  "A_capm_alpha": {
+    "n_tests": 1699,
+    "raw_reject_pct": 5.94,
+    "binom_p_vs_5pct": 0.075,
+    "bh_reject_n": 0,
+    "mean_alpha_ann_pct": -4.13,
+    "median_alpha_ann_pct": -3.82,
+    "survivorship": {
+      "mean_alpha_ann_pct_delisted": -15.45,
+      "mean_alpha_ann_pct_active": -2.95,
+      "welch_p_descriptive": 0.034
+    },
+    "null_control_reject_pct": 5.08,
+    "alpha_dispersion_ann_pct": 41.1
+  },
+  "B_own_vol_reversal": {
+    "primary_pooled": {
+      "coef": 0.0208,
+      "t": 2.43,
+      "p": 0.0153,
+      "n": 362756
+    },
+    "per_stock": {
+      "n_stocks": 83,
+      "share_negative_pct": 50.6,
+      "share_p_lt_005_pct": 10.8,
+      "bh_reject_n": 2,
+      "median_coef": -0.0007
+    },
+    "robust": {
+      "winsorized_1_99": {
+        "coef": 0.0185,
+        "t": 2.32,
+        "p": 0.0205,
+        "n": 362756
+      },
+      "excl_2008_2020_crises": {
+        "coef": 0.0112,
+        "t": 1.24,
+        "p": 0.2164,
+        "n": 334074
+      },
+      "subsample_before_2015": {
+        "coef": 0.04,
+        "t": 3.09,
+        "p": 0.002,
+        "n": 137429
+      },
+      "subsample_from_2015": {
+        "coef": 0.0166,
+        "t": 1.53,
+        "p": 0.1258,
+        "n": 225327
+      }
+    },
+    "null_control_reject_pct": 8.0
+  }
+}

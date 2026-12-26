@@ -1,0 +1,81 @@
+{
+  "primary_Q3to5": {
+    "coef": -0.0339,
+    "t": -4.22,
+    "n": 4679310
+  },
+  "primary_Q5_only": {
+    "coef": -0.0306,
+    "t": -3.3,
+    "n": 1583007
+  },
+  "primary_Q4_only": {
+    "coef": -0.0385,
+    "t": -4.34,
+    "n": 1557752
+  },
+  "primary_Q3_only": {
+    "coef": -0.0332,
+    "t": -4.44,
+    "n": 1538551
+  },
+  "excl_crises": {
+    "coef": -0.0363,
+    "t": -4.51,
+    "n": 4317749
+  },
+  "before_2015": {
+    "coef": -0.0362,
+    "t": -2.46,
+    "n": 1663639
+  },
+  "from_2015": {
+    "coef": -0.03,
+    "t": -3.25,
+    "n": 3015671
+  },
+  "winsorized_1_99": {
+    "coef": -0.0344,
+    "t": -4.44,
+    "n": 4679310
+  },
+  "by_year_coef": {
+    "2006": -0.0274,
+    "2007": -0.0264,
+    "2008": -0.0789,
+    "2009": -0.0351,
+    "2010": -0.0378,
+    "2011": -0.0348,
+    "2012": -0.0364,
+    "2013": -0.0189,
+    "2014": -0.0318,
+    "2015": -0.0205,
+    "2016": -0.0234,
+    "2017": -0.0512,
+    "2018": -0.0538,
+    "2019": -0.0327,
+    "2020": -0.0447,
+    "2021": -0.0643,
+    "2022": -0.0323,
+    "2023": -0.0106,
+    "2024": -0.0325,
+    "2025": -0.0278,
+    "2026": 0.0053
+  },
+  "share_years_negative_pct": 95.2,
+  "strategy": {
+    "return_basis": "arithmetic (expm1 of log return); interaction regressions above use log returns",
+    "n_trades": 1173516,
+    "gross_mean_per_trade_bp": -0.33,
+    "gross_daily_mean_bp": -0.76,
+    "gross_daily_t": -0.59,
+    "cost_round_trip_bp": 58.5,
+    "net_mean_per_trade_bp": -58.83,
+    "breakeven_cost_bp": -0.33
+  },
+  "strategy_top_decile_abs_lag": {
+    "gross_mean_per_trade_bp": 21.36,
+    "net_mean_per_trade_bp": -37.14,
+    "n_trades": 117340
+  }
+}

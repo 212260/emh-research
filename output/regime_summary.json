@@ -1,0 +1,80 @@
+{
+  "GSPC": {
+    "full": {
+      "n": 8746,
+      "ar1_low_vol": -0.013275658721029569,
+      "ar1_high_vol_minus_low": -0.0985703072820783,
+      "t": -2.8417496551386603,
+      "p": 0.0044866707806607686
+    },
+    "in_sample": {
+      "n": 4231,
+      "ar1_low_vol": -0.027788243195912284,
+      "ar1_high_vol_minus_low": -0.03818253209859629,
+      "t": -0.8967079944291616,
+      "p": 0.3698747536184045
+    },
+    "out_of_sample": {
+      "n": 4514,
+      "ar1_low_vol": -0.006057025024315159,
+      "ar1_high_vol_minus_low": -0.1647438234107457,
+      "t": -3.008843704745882,
+      "p": 0.0026224398711281274
+    },
+    "high_vol_share_pct": 37.2,
+    "null_control_reject_pct": 3.0,
+    "bonferroni_significant_2tests": true
+  },
+  "TWII": {
+    "full": {
+      "n": 6658,
+      "ar1_low_vol": 0.04214190458166724,
+      "ar1_high_vol_minus_low": -0.017889671671554634,
+      "t": -0.4401800295575027,
+      "p": 0.6598067225207715
+    },
+    "in_sample": {
+      "n": 2273,
+      "ar1_low_vol": 0.0313782331993427,
+      "ar1_high_vol_minus_low": 0.0036875895495685346,
+      "t": 0.06943979137126317,
+      "p": 0.944639556409069
+    },
+    "out_of_sample": {
+      "n": 4384,
+      "ar1_low_vol": 0.0509496747637149,
+      "ar1_high_vol_minus_low": -0.04777966195275684,
+      "t": -0.7430612678422867,
+      "p": 0.4574445878680823
+    },
+    "high_vol_share_pct": 16.8,
+    "null_control_reject_pct": 5.5,
+    "bonferroni_significant_2tests": false
+  },
+  "US_FF_mkt": {
+    "full": {
+      "n": 8717,
+      "ar1_low_vol": 0.014097245867054103,
+      "ar1_high_vol_minus_low": -0.10491899408657386,
+      "t": -3.08539598925878,
+      "p": 0.002032813092600749
+    },
+    "in_sample": {
+      "n": 4232,
+      "ar1_low_vol": 0.027789081893256913,
+      "ar1_high_vol_minus_low": -0.06588978553518199,
+      "t": -1.587986149630089,
+      "p": 0.11228947108495672
+    },
+    "out_of_sample": {
+      "n": 4484,
+      "ar1_low_vol": 0.007706997079804295,
+      "ar1_high_vol_minus_low": -0.16243750749070882,
+      "t": -3.096150305368608,
+      "p": 0.001960509559852257
+    },
+    "high_vol_share_pct": 40.0,
+    "null_control_reject_pct": 7.5,
+    "bonferroni_significant_2tests": true
+  }
+}

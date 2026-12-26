@@ -1,0 +1,188 @@
+{
+  "gap_by_q": {
+    "1": {
+      "mean_gap_days": 1.373,
+      "share_returns_spanning_multiple_days_pct": 7.6
+    },
+    "2": {
+      "mean_gap_days": 1.015,
+      "share_returns_spanning_multiple_days_pct": 0.5
+    },
+    "3": {
+      "mean_gap_days": 1.003,
+      "share_returns_spanning_multiple_days_pct": 0.1
+    },
+    "4": {
+      "mean_gap_days": 1.025,
+      "share_returns_spanning_multiple_days_pct": 0.1
+    },
+    "5": {
+      "mean_gap_days": 1.001,
+      "share_returns_spanning_multiple_days_pct": 0.0
+    }
+  },
+  "dimson_by_q": {
+    "1": {
+      "n": 6497,
+      "beta_plain": 0.445,
+      "beta_dimson_sum": 0.557,
+      "beta_lagged_part": 0.115,
+      "alpha_plain_pct": 4.08,
+      "alpha_dimson_pct": 2.95
+    },
+    "2": {
+      "n": 7071,
+      "beta_plain": 0.608,
+      "beta_dimson_sum": 0.757,
+      "beta_lagged_part": 0.152,
+      "alpha_plain_pct": -0.99,
+      "alpha_dimson_pct": -2.42
+    },
+    "3": {
+      "n": 7071,
+      "beta_plain": 0.724,
+      "beta_dimson_sum": 0.897,
+      "beta_lagged_part": 0.177,
+      "alpha_plain_pct": -4.26,
+      "alpha_dimson_pct": -5.92
+    },
+    "4": {
+      "n": 7074,
+      "beta_plain": 0.85,
+      "beta_dimson_sum": 1.029,
+      "beta_lagged_part": 0.184,
+      "alpha_plain_pct": -7.33,
+      "alpha_dimson_pct": -8.98
+    },
+    "5": {
+      "n": 7085,
+      "beta_plain": 1.019,
+      "beta_dimson_sum": 1.161,
+      "beta_lagged_part": 0.145,
+      "alpha_plain_pct": -10.57,
+      "alpha_dimson_pct": -11.83
+    }
+  },
+  "highvol_interaction_by_q": {
+    "1": {
+      "baseline": {
+        "coef": 0.0522,
+        "t": 13.41,
+        "n": 1240715
+      },
+      "control_market_lags": {
+        "coef": 0.0543,
+        "t": 15.55,
+        "n": 1240715
+      },
+      "clean_sample": {
+        "coef": 0.0483,
+        "t": 11.75,
+        "n": 1165914
+      },
+      "clean_plus_controls": {
+        "coef": 0.0506,
+        "t": 13.73,
+        "n": 1165914
+      },
+      "shrink_pct_controls": -4.0,
+      "shrink_pct_clean_plus_controls": 3.1
+    },
+    "2": {
+      "baseline": {
+        "coef": 0.0117,
+        "t": 1.91,
+        "n": 1525285
+      },
+      "control_market_lags": {
+        "coef": 0.0156,
+        "t": 3.64,
+        "n": 1525285
+      },
+      "clean_sample": {
+        "coef": 0.0101,
+        "t": 1.64,
+        "n": 1515773
+      },
+      "clean_plus_controls": {
+        "coef": 0.0139,
+        "t": 3.22,
+        "n": 1515773
+      },
+      "shrink_pct_controls": -33.3,
+      "shrink_pct_clean_plus_controls": -18.8
+    },
+    "3": {
+      "baseline": {
+        "coef": 0.0067,
+        "t": 0.84,
+        "n": 1581885
+      },
+      "control_market_lags": {
+        "coef": 0.0147,
+        "t": 3.25,
+        "n": 1581885
+      },
+      "clean_sample": {
+        "coef": 0.0065,
+        "t": 0.82,
+        "n": 1579327
+      },
+      "clean_plus_controls": {
+        "coef": 0.0144,
+        "t": 3.15,
+        "n": 1579327
+      },
+      "shrink_pct_controls": -119.4,
+      "shrink_pct_clean_plus_controls": -114.9
+    },
+    "4": {
+      "baseline": {
+        "coef": 0.0023,
+        "t": 0.23,
+        "n": 1599565
+      },
+      "control_market_lags": {
+        "coef": 0.0112,
+        "t": 2.26,
+        "n": 1599565
+      },
+      "clean_sample": {
+        "coef": 0.0017,
+        "t": 0.17,
+        "n": 1598046
+      },
+      "clean_plus_controls": {
+        "coef": 0.0105,
+        "t": 2.11,
+        "n": 1598046
+      },
+      "shrink_pct_controls": -387.0,
+      "shrink_pct_clean_plus_controls": -356.5
+    },
+    "5": {
+      "baseline": {
+        "coef": 0.0051,
+        "t": 0.45,
+        "n": 1626203
+      },
+      "control_market_lags": {
+        "coef": 0.0124,
+        "t": 2.51,
+        "n": 1626203
+      },
+      "clean_sample": {
+        "coef": 0.0052,
+        "t": 0.45,
+        "n": 1625031
+      },
+      "clean_plus_controls": {
+        "coef": 0.0125,
+        "t": 2.53,
+        "n": 1625031
+      },
+      "shrink_pct_controls": -143.1,
+      "shrink_pct_clean_plus_controls": -145.1
+    }
+  }
+}

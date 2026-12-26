@@ -1,0 +1,163 @@
+{
+  "params": {
+    "WINS": [
+      20,
+      60,
+      120
+    ],
+    "QS": [
+      0.5,
+      0.667,
+      0.8
+    ],
+    "HAC_LAGS": 10,
+    "primary_spec": [
+      60,
+      0.667
+    ]
+  },
+  "spec_curve": {
+    "FTSE": {
+      "n_specs": 9,
+      "share_p_lt_005_pct": 0.0,
+      "share_negative_coef_pct": 100.0,
+      "median_coef": -0.044,
+      "holm_sig_n": 0
+    },
+    "GDAXI": {
+      "n_specs": 9,
+      "share_p_lt_005_pct": 0.0,
+      "share_negative_coef_pct": 100.0,
+      "median_coef": -0.012,
+      "holm_sig_n": 0
+    },
+    "GSPC": {
+      "n_specs": 9,
+      "share_p_lt_005_pct": 88.9,
+      "share_negative_coef_pct": 100.0,
+      "median_coef": -0.089,
+      "holm_sig_n": 0
+    },
+    "N225": {
+      "n_specs": 9,
+      "share_p_lt_005_pct": 88.9,
+      "share_negative_coef_pct": 100.0,
+      "median_coef": -0.09,
+      "holm_sig_n": 0
+    },
+    "TWII": {
+      "n_specs": 9,
+      "share_p_lt_005_pct": 11.1,
+      "share_negative_coef_pct": 88.9,
+      "median_coef": -0.021,
+      "holm_sig_n": 0
+    }
+  },
+  "spec_curve_family_size": 45,
+  "primary_spec_by_market": [
+    {
+      "market": "GSPC",
+      "coef": -0.0986,
+      "t": -2.6176,
+      "p": 0.0089,
+      "bonf5_sig": true
+    },
+    {
+      "market": "TWII",
+      "coef": -0.0179,
+      "t": -0.5337,
+      "p": 0.5935,
+      "bonf5_sig": false
+    },
+    {
+      "market": "N225",
+      "coef": -0.0896,
+      "t": -2.2165,
+      "p": 0.0267,
+      "bonf5_sig": false
+    },
+    {
+      "market": "FTSE",
+      "coef": -0.0536,
+      "t": -1.7518,
+      "p": 0.0798,
+      "bonf5_sig": false
+    },
+    {
+      "market": "GDAXI",
+      "coef": -0.0136,
+      "t": -0.5353,
+      "p": 0.5924,
+      "bonf5_sig": false
+    }
+  ],
+  "gspc_robustness": {
+    "baseline_HAC": {
+      "coef": -0.0986,
+      "t": -2.6176,
+      "p": 0.0089,
+      "n": 8746
+    },
+    "winsorized_1_99": {
+      "coef": -0.0428,
+      "t": -1.7541,
+      "p": 0.0794,
+      "n": 8746
+    },
+    "excl_2008_2020_crises": {
+      "coef": -0.0236,
+      "t": -0.8998,
+      "p": 0.3682,
+      "n": 8315
+    },
+    "decade_1990_1999": {
+      "coef": -0.0839,
+      "t": -1.8255,
+      "p": 0.0679,
+      "n": 1968
+    },
+    "decade_2000_2009": {
+      "coef": 0.0113,
+      "t": 0.2789,
+      "p": 0.7804,
+      "n": 2514
+    },
+    "decade_2010_2019": {
+      "coef": -0.0799,
+      "t": -1.1734,
+      "p": 0.2407,
+      "n": 2515
+    },
+    "decade_2020_2026": {
+      "coef": -0.2415,
+      "t": -2.3968,
+      "p": 0.0165,
+      "n": 1746
+    }
+  },
+  "garch_null_reject_pct": 6.0,
+  "reversal_strategy_gspc": {
+    "days_in_market_pct": 37.2,
+    "turnover_per_year": 99.4,
+    "cost_0bp": {
+      "ann_ret_pct": 7.46,
+      "sharpe": 0.48
+    },
+    "cost_2bp": {
+      "ann_ret_pct": 5.47,
+      "sharpe": 0.36
+    },
+    "cost_5bp": {
+      "ann_ret_pct": 2.49,
+      "sharpe": 0.16
+    },
+    "cost_10bp": {
+      "ann_ret_pct": -2.48,
+      "sharpe": -0.16
+    }
+  },
+  "note_v1_power": {
+    "ar1_se_250d": 0.063,
+    "min_detectable_ar1_80power": 0.177
+  }
+}

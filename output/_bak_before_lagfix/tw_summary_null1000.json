@@ -1,0 +1,53 @@
+{
+  "A_interaction_signflip": {
+    "n_sim": 1000,
+    "Q3to5_excl_prev_day_limit": {
+      "n_obs": 4679683,
+      "observed_coef": -0.0339,
+      "observed_t": -4.22,
+      "null_coef_mean": 9e-05,
+      "null_coef_sd": 0.00155,
+      "null_t_sd": 1.024,
+      "null_size_abs_t_gt_1.96_pct": 5.8,
+      "null_abs_t_95th_pct": 2.014,
+      "empirical_p_two_sided": 0.001
+    },
+    "Q1_baseline": {
+      "n_obs": 1295442,
+      "observed_coef": 0.0521,
+      "observed_t": 13.76,
+      "null_coef_mean": 3e-05,
+      "null_coef_sd": 0.00311,
+      "null_t_sd": 1.027,
+      "null_size_abs_t_gt_1.96_pct": 5.3,
+      "null_abs_t_95th_pct": 1.975,
+      "empirical_p_two_sided": 0.001
+    }
+  },
+  "B_alpha_size": {
+    "stocks_sampled": 250,
+    "n_sim": 1000,
+    "CAPM": {
+      "n_tests_per_sim": 4499,
+      "observed_raw_reject_pct_same_sample": 6.85,
+      "null_raw_reject_pct_mean": 5.06,
+      "null_raw_reject_pct_2.5_97.5": [
+        4.42,
+        5.71
+      ],
+      "null_bh_false_rejections_mean": 0.126,
+      "share_of_sims_with_any_bh_rejection_pct": 10.4
+    },
+    "FF3": {
+      "n_tests_per_sim": 3833,
+      "observed_raw_reject_pct_same_sample": 8.53,
+      "null_raw_reject_pct_mean": 5.18,
+      "null_raw_reject_pct_2.5_97.5": [
+        4.54,
+        5.92
+      ],
+      "null_bh_false_rejections_mean": 0.165,
+      "share_of_sims_with_any_bh_rejection_pct": 13.6
+    }
+  }
+}

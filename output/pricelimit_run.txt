@@ -1,0 +1,144 @@
+{
+  "limit_day_share_pct_by_q": {
+    "1": 4.32,
+    "2": 3.0,
+    "3": 2.74,
+    "4": 2.61,
+    "5": 2.66
+  },
+  "limit_test_by_q": {
+    "1": {
+      "baseline": {
+        "coef": 0.0522,
+        "t": 13.41,
+        "n": 1240715
+      },
+      "excl_limit_adjacent": {
+        "coef": 0.0325,
+        "t": 9.09,
+        "n": 1154705
+      },
+      "shrink_pct": 37.7,
+      "excl_prev_day_limit_only": {
+        "coef": 0.0164,
+        "t": 4.08,
+        "n": 1186911
+      },
+      "shrink_pct_prev_day_only": 68.6,
+      "only_limit_adjacent": {
+        "coef": 0.0411,
+        "t": 3.19,
+        "n": 86010
+      },
+      "share_obs_limit_adjacent_pct": 6.93
+    },
+    "3": {
+      "baseline": {
+        "coef": 0.0067,
+        "t": 0.84,
+        "n": 1581885
+      },
+      "excl_limit_adjacent": {
+        "coef": -0.0271,
+        "t": -4.46,
+        "n": 1506833
+      },
+      "shrink_pct": 504.5,
+      "excl_prev_day_limit_only": {
+        "coef": -0.0332,
+        "t": -4.44,
+        "n": 1538551
+      },
+      "shrink_pct_prev_day_only": 595.5,
+      "only_limit_adjacent": {
+        "coef": 0.0036,
+        "t": 0.14,
+        "n": 75052
+      },
+      "share_obs_limit_adjacent_pct": 4.74
+    },
+    "5": {
+      "baseline": {
+        "coef": 0.0051,
+        "t": 0.45,
+        "n": 1626203
+      },
+      "excl_limit_adjacent": {
+        "coef": -0.0288,
+        "t": -3.93,
+        "n": 1548903
+      },
+      "shrink_pct": 664.7,
+      "excl_prev_day_limit_only": {
+        "coef": -0.0306,
+        "t": -3.3,
+        "n": 1583007
+      },
+      "shrink_pct_prev_day_only": 700.0,
+      "only_limit_adjacent": {
+        "coef": -0.0572,
+        "t": -2.07,
+        "n": 77300
+      },
+      "share_obs_limit_adjacent_pct": 4.75
+    }
+  },
+  "price_tier_by_q": {
+    "1": {
+      "lt10": {
+        "coef": 0.0538,
+        "t": 8.98,
+        "n": 303175
+      },
+      "10to50": {
+        "coef": 0.0515,
+        "t": 10.3,
+        "n": 837251
+      },
+      "ge50": {
+        "coef": 0.031,
+        "t": 2.64,
+        "n": 100289
+      }
+    },
+    "3": {
+      "lt10": {
+        "coef": 0.0372,
+        "t": 2.25,
+        "n": 168921
+      },
+      "10to50": {
+        "coef": 0.0025,
+        "t": 0.28,
+        "n": 1084384
+      },
+      "ge50": {
+        "coef": 0.0,
+        "t": 0.0,
+        "n": 328580
+      }
+    },
+    "5": {
+      "lt10": {
+        "coef": 0.0561,
+        "t": 1.96,
+        "n": 53413
+      },
+      "10to50": {
+        "coef": 0.0085,
+        "t": 0.59,
+        "n": 701323
+      },
+      "ge50": {
+        "coef": -0.0002,
+        "t": -0.02,
+        "n": 871467
+      }
+    }
+  },
+  "q1_price_share_pct": {
+    "lt10": 24.4,
+    "10to50": 67.5,
+    "ge50": 8.1
+  }
+}

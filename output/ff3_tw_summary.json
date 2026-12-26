@@ -1,0 +1,15 @@
+{
+  "n_days": 4915,
+  "period": [
+    "2006-07-03",
+    "2026-06-30"
+  ],
+  "stocks_in_formation_median": 1523,
+  "SMB_ann_mean_pct": -0.94,
+  "HML_ann_mean_pct": 6.2,
+  "SMB_t_naive": -0.4,
+  "HML_t_naive": 3.22,
+  "corr_SMB_mkt": -0.43,
+  "corr_HML_mkt": -0.17,
+  "corr_SMB_HML": 0.2
+}
