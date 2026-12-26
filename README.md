@@ -121,7 +121,7 @@
 |---|---|---|
 | v1 | [PREREGISTRATION.md](prereg/PREREGISTRATION.md) | [10.5281/zenodo.25650856](https://doi.org/10.5281/zenodo.25650856) |
 | v1.1 | [資料規則解讀與實作](prereg/PREREGISTRATION_v1.1_addendum.md) | [10.5281/zenodo.25661574](https://doi.org/10.5281/zenodo.25661574) |
-| v1.2 | [股票池、缺檔中止、備援來源](prereg/PREREGISTRATION_v1.2_addendum.md) | 尚未取得 |
+| v1.2 | [股票池、缺檔中止、備援來源](prereg/PREREGISTRATION_v1.2_addendum.md) | [10.5281/zenodo.25665774](https://doi.org/10.5281/zenodo.25665774) |
 
 ```powershell
 .\.venv\Scripts\python.exe oos_test.py
