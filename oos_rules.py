@@ -163,7 +163,11 @@ def load_frames(data_dir: Path, stock_ids, listing: pd.DataFrame | None, actions
     """讀一個快照目錄（R11）。回傳 (frames, calendar, 因查無掛牌日而剔除的代號)。"""
     if not draft and (listing is None or actions is None):
         raise ValueError("缺 listing 或 actions：登記規格要求 R3、R5，試跑請明確給 draft=True")
-    ids = [s for s in sorted(stock_ids) if in_universe(s) and (data_dir / f"px_{s}.parquet").exists()]
+    ids = [s for s in sorted(stock_ids) if in_universe(s)]
+    missing = [f"{k}_{s}.parquet" for s in ids for k in ("px", "dv") if not (data_dir / f"{k}_{s}.parquet").exists()]
+    if missing and not draft:  # v1.2：缺檔即中止。抓到但沒有資料的股票應是空檔，不是沒有檔
+        raise ValueError(f"快照缺 {len(missing)} 個檔案，例如 {missing[:5]}")
+    ids = [s for s in ids if (data_dir / f"px_{s}.parquet").exists()]
     listed = None if listing is None else dict(zip(listing["stock_id"], listing["list_date"]))
     dropped = [] if listed is None else [s for s in ids if s not in listed]
     ids = [s for s in ids if s not in set(dropped)]

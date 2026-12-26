@@ -41,6 +41,12 @@ def test_rules():
         raise AssertionError("缺 R3/R5 輸入應拒絕")
     except ValueError:
         pass
+    empty = pd.DataFrame(columns=["stock_id", "list_date", "date", "prev_close", "ref_price"])
+    try:
+        o.load_frames(Path("no_such_dir"), ["1101"], empty, empty)
+        raise AssertionError("缺價格檔應中止")
+    except ValueError as e:
+        assert "快照缺 2 個檔案" in str(e)
 
 
 def test_estimator():
