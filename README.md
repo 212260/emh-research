@@ -1,10 +1,80 @@
-# 市場效率研究系統（EMH / CAPM）
+# 台股策略扣掉成本後還賺不賺？
 
-用免費資料檢查「市場在哪些時段相對於模型出現可預測性」。**不是交易系統，不構成投資建議。**
+回測看起來會賺的策略，算進手續費、證交稅、價差和漲跌停之後常常就不賺了。
+這個工具讀你的每日買賣名單，逐日模擬成交，告訴你該不該淘汰它。**不是交易系統，不構成投資建議。**
 
-**最終結論請看 [SUMMARY.md](SUMMARY.md)（單頁最終版）；逐項更正過程與各委員意見在 [SUMMARY_detail.md](SUMMARY_detail.md)。**
-一句話：未發現可利用的市場無效率；看起來有訊號的地方不是統計上站不住，就是無法交易或被成本吃光。
-本檔是方法與各階段結果的紀錄，部分早期段落的數字已被更正（見各節標註與下方「更正紀錄」）。
+## 先試試看（不用抓資料）
+
+需要 Python。以下指令是 Windows PowerShell：
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+```powershell
+.\.venv\Scripts\python.exe demo.py
+```
+
+範例用**亂數產生的假市場**跑兩個策略，你會看到：
+
+| 策略 | 扣成本前（每天） | 扣成本後（每天） | 結果 |
+|---|---|---|---|
+| 短線抄底：每天買昨天跌最多的 10 檔 | +22 bp | -32 bp | **no-go** |
+| 長期動能：買過去 120 天漲最多的 10 檔 | +8.2 bp | +7.6 bp | **go** |
+
+（1 bp = 0.01%，已扣掉大盤漲跌。）假市場裡事先植入了這兩種規律，所以結果只示範工具怎麼讀，
+**不代表這類策略在真實市場有效**。完整報告與訊號檔寫在 `output/demo/`。
+
+## 它幫你檢查什麼
+
+- 扣成本後還有沒有賺，而且不是運氣好
+- 晚一天成交還賺不賺
+- 是不是只靠某段期間，拿掉金融海嘯、疫情那幾段還行不行
+- 有沒有比同一天隨機換股好
+- 漲停買不到、跌停賣不掉、下市的損失有沒有算進去
+- 你試過越多版本，過關門檻越高
+
+## 看結果前要知道
+
+- **no-go 用來淘汰；go 只代表值得你再人工檢查**，不代表可以拿錢去做。
+- **它查不出你的訊號有沒有偷看未來資料**，這要靠你自己保證。
+- 成本和下市損失是假設值；已知有些方法可以繞過關卡，細節見下方 go/no-go 章節。
+
+## 用你自己的策略
+
+1. 準備 CSV，欄位是 `date, stock_id, position`（日期、股票代號、權重；正值買進、負值放空）。
+   部位只能用該日收盤（含）以前的資訊決定。
+2. 先抓台股資料。用 FinMind 免費額度**需要數十小時**，中斷後可以續抓：
+
+```powershell
+.\.venv\Scripts\python.exe fetch_tw.py full
+```
+
+3. 抓完資料後產生流動性分組：
+
+```powershell
+.\.venv\Scripts\python.exe -c "import tw_liquidity as t; r, _ = t.load_returns(True); t.liquidity_table(list(r.columns)).to_csv(t.OUT / 'tw_liquidity_labels.csv', index=False)"
+```
+
+4. 看結果之前先決定好 `gonogo_criteria.json` 的判準，再送檢：
+
+```powershell
+.\.venv\Scripts\python.exe gonogo.py 我的訊號.csv gonogo_criteria.json
+```
+
+完整規則、成交假設與限制見下方「go/no-go 檢定工具」。
+
+## 背後的研究
+
+這個工具來自一個市場效率研究（EMH / CAPM）：用免費資料檢查美股與台股在哪些時段相對於模型出現可預測性。
+結論是**未發現可利用的市場無效率**；看起來有訊號的地方不是統計上站不住，就是無法交易或被成本吃光。
+
+最終結論見 [SUMMARY.md](SUMMARY.md)（單頁最終版），逐項更正過程與各委員意見見 [SUMMARY_detail.md](SUMMARY_detail.md)。
+以下是方法與各階段結果的紀錄，部分早期段落的數字已被更正（見各節標註與「更正紀錄」）。
 
 ## 執行
 
